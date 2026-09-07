@@ -6,8 +6,14 @@ dist/
 wheels/
 *.egg-info
 
+# Toolchain caching artifacts
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
 # Virtual environments
 .venv
 
 # Common ignored artifacts
+logs/
 .env
