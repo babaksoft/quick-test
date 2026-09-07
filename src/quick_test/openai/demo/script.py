@@ -86,6 +86,8 @@ def query_with_tools(client: OpenAIClient) -> None:
 
 
 def main() -> None:
+    configure_logging()
+
     logger.info("Starting OpenAI demo.")
     choice = show_banner()
     if choice.lower() == "q":
@@ -96,7 +98,7 @@ def main() -> None:
     client = OpenAIClient()
     query(client)
     sleep(5.0)
-    
+
     query_image(client)
     sleep(5.0)
 
@@ -117,5 +119,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    configure_logging()
     main()
