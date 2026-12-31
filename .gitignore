@@ -17,3 +17,6 @@ wheels/
 # Common ignored artifacts
 logs/
 .env
+
+# OpenAI Agents SDK samples (convenience copy)
+examples/
