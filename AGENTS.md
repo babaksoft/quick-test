@@ -39,14 +39,31 @@
 - Annotate parameters and return values on public functions and methods.
   Type private helpers and attributes when it clarifies a contract or helps
   the type checker.
-- Use concise Google-style docstrings where the contract needs explanation.
-  Document parameters, results, and expected errors when callers need that
-  information.
+- Write complete Google-style docstrings for every class and callable,
+  including private helpers and explicit `__init__` methods. Document public
+  class attributes and include arguments, returns or yields, and expected
+  exceptions wherever applicable.
+- In `Args:`, `Raises:`, and `Attributes:` sections, start each entry's
+  description on a new line indented one level beyond the entry name.
+  Omit `Args:` when there are no arguments and `Returns:` when there is no
+  return value.
 - Prefer module-level helpers. Nest a function when it needs a closure or the
   surrounding API calls for it.
+- Keep CLI `main` functions focused on orchestration. Define options in a
+  private module-level `_arg_parser()` function that returns the parser, put
+  individual tasks in private module-level helpers, and report argument
+  errors through `parser.error()`.
 - Give tool arguments and API contracts explicit schemas at their boundaries.
-  For Pydantic models used there, describe fields whose meaning, units, or
-  constraints need clarification.
+- For every Pydantic model and settings class, prefer an explicit `Field`
+  definition with a description for each field. Include defaults, numeric
+  bounds, text length limits, and regex patterns where applicable. Document
+  every field in the class docstring's `Attributes` section. Omit
+  `model_config` from that section.
+- Set `frozen=True` on both Pydantic models and settings. Use
+  `extra="forbid"` for models and `extra="ignore"` for settings.
+- Maintain model capabilities and pricing in the version-controlled
+  `src/quick_test/experiments/model_registry.json` package resource.
+  Validate it with the Pydantic registry schema when loading it.
 
 ## Labs and app boundaries
 
