@@ -2,8 +2,8 @@
 
 A small Python playground for trying AI APIs, agent frameworks, prompts, and
 supporting utilities without turning each experiment into a separate project.
-The repository currently contains an OpenAI Responses API demo and package
-placeholders for future LlamaIndex and CrewAI experiments.
+The repository currently contains an OpenAI Responses API demo, a Tutor lab,
+and package placeholders for future LlamaIndex and CrewAI experiments.
 
 ## Project Vision
 
@@ -67,6 +67,19 @@ web search, and local function calling. It makes live API requests and may
 incur usage charges. Edit the calls in `src/quick_test/openai/demo/script.py`
 when you want to run only a subset of the examples. The configured model is
 defined in `src/quick_test/config/settings.py`.
+
+Run the same question at all three levels to compare Tutor answers.
+
+```bash
+for level in beginner intermediate advanced; do
+  uv run python -m quick_test.openai.tutor.script --level "$level" \
+    "What are text embeddings, and why use cosine similarity with them?"
+done
+```
+
+Each invocation uses `OPENAI_API_KEY` and makes a live Responses API call
+with the configured model. The answer goes to stdout. The request latency
+in milliseconds and the input, output, and total token counts go to stderr.
 
 Start an interactive notebook environment with:
 
