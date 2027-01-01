@@ -16,6 +16,11 @@ Intermediate, and Advanced levels so the answers are easy to compare.
 | 2. Tutor with the Agents SDK | Run the same task using the installed OpenAI Agents SDK. Set a turn limit and an output-token limit. | The same questions work through the agent, and a test shows it stops cleanly at the turn limit. |
 | 3. Tutor with one tool | Add a read-only lesson lookup with a schema and argument validation. Treat lesson text as data and handle missing lessons and tool failures. | A simple question skips lookup. Tests cover invalid arguments, a missing lesson, a tool failure, and a fixture containing instructions the Tutor should ignore. |
 
+Slice 1 is implemented. Mocked API tests cover all three levels and the CLI
+metrics. A live comparison used the same embeddings question at each level and
+reported latency and token counts for every answer. The
+[README comparison command](README.md#running-experiments) repeats that check.
+
 ## Model and Framework Choices
 
 - Use project OpenAI credits for direct Responses API inference calls and

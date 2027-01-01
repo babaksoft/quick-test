@@ -1,26 +1,89 @@
-# Repository Guidelines
+# Coding Agent Guide
 
-## Project Structure & Module Organization
+## Tooling and layout
 
-Application code lives under `src/quick_test/`. Shared configuration and logging are in `config/`; provider experiments are grouped by integration (`openai/`, `llama_index/`, and `crewai/`); reusable prompt text belongs in `prompts/`. Keep provider-specific assets beside the demo that consumes them, as with `openai/demo/linkedin.pdf`. Tests live in `tests/` and should mirror the package structure when coverage expands. Developer automation is kept in `scripts/`.
+- Use Python 3.12 and `uv`. Application code lives under `src/quick_test/`,
+  tests under `tests/`, and developer automation under `scripts/`.
+- Keep shared settings and logging in `config/` and reusable prompts in
+  `prompts/`. Keep provider experiments in their integration packages and
+  assets beside the demo that uses them, as with `openai/demo/linkedin.pdf`.
+- Use absolute imports from `quick_test`. When a package exposes a stable
+  public API, export it from its `__init__.py` and use that boundary from
+  other packages. Within the owning package, import from the defining module.
+- Use Black for formatting, isort with the Black profile for import order,
+  Ruff for linting, mypy for type checking, and pytest for tests.
 
-## Build, Test, and Development Commands
+## Development commands
 
 - `uv sync --extra dev` installs the package and all development tools from `uv.lock`.
 - `uv run quick-test` runs the package's console entry point.
-- `uv run python -m quick_test.openai.demo.script` starts the interactive OpenAI demo; set `OPENAI_API_KEY` in a local `.env` first.
+- `uv run python -m quick_test.openai.demo.script` starts the interactive
+  OpenAI demo. Set `OPENAI_API_KEY` in a local `.env` first.
 - `uv run pytest -v` runs the test suite.
-- `./scripts/check.sh` runs formatting checks, import sorting, linting, type checking, and tests in the same sequence expected before review.
+- `./scripts/check.sh` runs formatting checks, import sorting, linting, type
+  checking, and tests. Run it for code changes before handoff.
 - `uv build` creates source and wheel distributions.
 
-## Coding Style & Naming Conventions
+## Live API calls
 
-Target Python 3.12 and use four-space indentation. Black defines formatting, isort (with the Black profile) orders imports, Ruff performs linting, and mypy checks types. Use `snake_case` for modules, functions, and variables; `PascalCase` for classes; and `UPPER_SNAKE_CASE` for constants. Add type annotations to public functions and keep prompts or configuration values out of client logic when they can be shared.
+- Coding agents may make live API calls only when explicitly asked to.
+- For a quick live check, the project maintainer runs the CLI script in a
+  separate terminal.
 
-## Testing Guidelines
+## Python conventions
 
-Pytest discovers tests under `tests/`. Name files `test_*.py` and test functions `test_*`; organize new tests to parallel their source module, for example `tests/openai/test_client.py`. Keep unit tests deterministic: mock OpenAI calls, network access, sleeps, and console input. Run `uv run pytest -v` during development and the full `./scripts/check.sh` before opening a pull request. No numeric coverage threshold is currently configured, but new behavior and bug fixes should include focused tests.
+- Use four-space indentation. Use `snake_case` for modules, functions,
+  methods, and variables, `PascalCase` for classes and type aliases, and
+  `UPPER_SNAKE_CASE` for constants. Prefix private implementation details
+  with a single underscore.
+- Annotate parameters and return values on public functions and methods.
+  Type private helpers and attributes when it clarifies a contract or helps
+  the type checker.
+- Use concise Google-style docstrings where the contract needs explanation.
+  Document parameters, results, and expected errors when callers need that
+  information.
+- Prefer module-level helpers. Nest a function when it needs a closure or the
+  surrounding API calls for it.
+- Give tool arguments and API contracts explicit schemas at their boundaries.
+  For Pydantic models used there, describe fields whose meaning, units, or
+  constraints need clarification.
 
-## Commit & Pull Request Guidelines
+## Labs and app boundaries
 
-Recent history uses short, imperative, sentence-case subjects such as `Add basic OpenAI demo`. Keep each commit focused and avoid committing `.env`, API keys, generated logs, or unrelated artifacts. Pull requests should explain the change and motivation, list validation commands, link relevant issues, and call out configuration or dependency changes. Include screenshots or captured terminal output when behavior is user-visible.
+- Start each feature in a self-contained lab under `src/quick_test/`. Follow
+  the order in [PLAN.md](PLAN.md), with one main behavior and a check per slice.
+- When a lab graduates to the app, follow
+  `UI → API Client → API → Service → Infrastructure Adapter → Persistence`.
+  Put inbound adapters under `api/` and `ui/` and outbound adapters under
+  `infrastructure/`. Keep services focused on one use case.
+- When PostgreSQL arrives, keep persistence adapters and storage models in
+  infrastructure. Keep database access out of service logic and document
+  stored fields whose meaning, units, or lifecycle need explanation.
+
+## Test conventions
+
+- Name files `test_*.py` and test functions `test_*`. Mirror the source
+  layout under `tests/`, for example `tests/openai/test_client.py`.
+- Add focused tests for new behavior and bug fixes. Keep unit tests
+  deterministic by mocking model calls, network access, sleeps, and console
+  input. Use synthetic credentials when testing configuration.
+- Keep test data and fake setup in fixtures or private module-level helpers
+  when sharing them improves readability. Exercise the behavior and make
+  assertions in the test function.
+
+## Change policy
+
+- Keep changes small and independently verifiable. Separate generated or
+  mechanical edits from behavior changes. Preserve unrelated user changes
+  and run `git diff --check` before handoff.
+- Update the README when setup or usage changes and the plan when a slice
+  finishes or priorities change. Introduce provider, framework, and
+  persistence abstractions in the slices that need them.
+- Keep secrets out of committed files, logs, and tool inputs and outputs.
+  Use names and safe placeholders in `.env.example` if one is added.
+- Keep `master` as the default branch. Create branches, commits, tags, or
+  pull requests and push changes only when the user requests those actions.
+- Use short, imperative commit subjects. PRs should explain the change and
+  motivation, list validation commands, link relevant issues, and call out
+  configuration or dependency changes. Include screenshots or captured
+  terminal output for user-visible changes where helpful.
