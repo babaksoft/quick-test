@@ -5,6 +5,24 @@ supporting utilities without turning each experiment into a separate project.
 The repository currently contains an OpenAI Responses API demo and package
 placeholders for future LlamaIndex and CrewAI experiments.
 
+## Project Vision
+
+Build a small multi-agent chat to learn agentic AI and the engineering skills
+needed to run it. Three roles support learning, practice, and interview prep:
+
+- **Tutor** explains software, ML, and AI engineering concepts at Beginner,
+  Intermediate, and Advanced levels.
+- **Mentor** gives small runnable examples of AI concepts, frameworks, SDKs,
+  and tasks, with complexity matched to the learner's level.
+- **Interviewer** provides interview questions and sample answers, runs mock
+  interviews, and tracks progress across sessions.
+
+Start each feature in a self-contained Python lab. As the labs mature, bring
+them into one chat with PostgreSQL persistence. Give operators request traces
+in Phoenix, metrics in Prometheus, and diagnostic events in PostgreSQL.
+
+See [PLAN.md](PLAN.md) for the first slices and the backlog.
+
 ## Stack
 
 - Python 3.12 with a `src/` package layout
