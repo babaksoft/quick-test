@@ -16,10 +16,8 @@ Intermediate, and Advanced levels so the answers are easy to compare.
 | 2. Tutor with the Agents SDK | Run the same task using the installed OpenAI Agents SDK. Set a turn limit and an output-token limit. | The same questions work through the agent, and a test shows it stops cleanly at the turn limit. |
 | 3. Tutor with one tool | Add a read-only lesson lookup with a schema and argument validation. Treat lesson text as data and handle missing lessons and tool failures. | A simple question skips lookup. Tests cover invalid arguments, a missing lesson, a tool failure, and a fixture containing instructions the Tutor should ignore. |
 
-Slice 1 is implemented. Mocked API tests cover all three levels and the CLI
-metrics. A live comparison used the same embeddings question at each level and
-reported latency and token counts for every answer. The
-[README comparison command](README.md#running-experiments) repeats that check.
+See [IMPLEMENTATION.md](IMPLEMENTATION.md) for completed work, verification
+records, and the Tutor benchmark criteria.
 
 ## Model and Framework Choices
 
@@ -38,8 +36,8 @@ reported latency and token counts for every answer. The
 - [ ] **Second model provider.** Run the Tutor questions with one Bedrock
   model. Add a small model selector with provider adapters once there are two
   integrations to compare. Compare answer quality, latency, token usage, and
-  estimated spend. Use those measurements to try per-request token and spend
-  budgets.
+  estimated spend. Add that provider's model capabilities and pricing to the
+  registry and reuse the run budget and ledger.
 - [ ] **Mentor lab.** Generate a small runnable example with setup steps and
   expected output, matched to the selected level. Run sample snippets locally
   during testing. If the agent gains an execution tool, require human approval
@@ -69,8 +67,9 @@ reported latency and token counts for every answer. The
 
 ## Keeping the Docs Current
 
-Update the README when setup or usage changes and update this plan as slices
-finish or priorities change. Add `DESIGN.md` when the first lab moves into
+Update the README when setup or usage changes, record completed work in
+`IMPLEMENTATION.md`, and update this plan when priorities change. Add
+`DESIGN.md` when the first lab moves into
 FastAPI and the app has boundaries worth documenting. Add numbered decision
 records and an index at `docs/adr/README.md` when there is a decision worth
 revisiting. The model selector is a candidate once both providers are in use.

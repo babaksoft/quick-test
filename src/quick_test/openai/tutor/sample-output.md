@@ -2,11 +2,9 @@
 
 ## Lab input
 
-**model**
-gpt-4o-mini*
+**Model:** gpt-4o-mini
 
-**Question**
-What are text embeddings, and why use cosine similarity with them?
+**Question:** What are text embeddings, and why use cosine similarity with them?
 
 ## Beginner level
 

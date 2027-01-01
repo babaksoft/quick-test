@@ -2,9 +2,7 @@ from quick_test.config.settings import LOG_DIR, LOG_FILE, PKG_ROOT, REPO_ROOT
 
 
 def test_scaffold_ok() -> None:
-    """
-    Test that the scaffold is set up correctly.
-    """
+    """Check that the scaffold paths resolve to their expected locations."""
 
     assert REPO_ROOT.exists()
     assert PKG_ROOT.exists()

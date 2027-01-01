@@ -7,10 +7,10 @@ from quick_test.config.settings import LOG_DIR, LOG_FILE
 
 
 def configure_logging() -> None:
-    """
-    Configure application-wide logging.
+    """Configure console and rotating-file logging once at application startup.
 
-    Call once during application startup.
+    Raises:
+        OSError: If the log directory or log file cannot be created or opened.
     """
 
     LOG_DIR.mkdir(exist_ok=True)
@@ -52,6 +52,7 @@ def configure_logging() -> None:
 
 
 def smoke_test() -> None:
+    """Emit sample messages at each severity to check the logging setup."""
     logger = logging.getLogger(__name__)
     logger.debug("This is a very low-level information.")
     logger.info("Here is some user-friendly information.")
